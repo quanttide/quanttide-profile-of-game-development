@@ -31,6 +31,8 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 | 图标 `icon` | 1024×1024 PNG，1:1，无文字、无圆角 | 夜市渐变底（#3a2352→#6a3450→#a34b3a）+ 顶部 9 颗灯泡串 + 摊面条带（红白雨棚 + 棕色摊面）+ 串串盘主体，取自游戏场景原画 |
 | 宣传图 `banner_4` | 1920×1080 PNG，16:9，除游戏名外无任何文字 | 开奖场景（雨棚 + 串串盘 + 六色客人）居中裁 16:9，上部暗夜空排金色标题「摆摊串串火锅」（Noto Sans CJK Bold，#ffd45e） |
 | 实机截图 ×4 `screenshots` | 1080×1920 PNG，竖版同比例，≤2MB/张 | 无头 Chrome（playwright-core + 系统 Chrome，viewport 540×960、dsf 2）截真实游戏：① 开场页 ② 第 1 晚主场景（打听/军师/定价） ③ 开奖页（净赚结算） ④ 第 2 晚主场景 |
+| 1:1 宣传图 `square_promo_image` | 1440×1440 PNG，1:1，主体与横版一致 | 开奖场景方裁（保留灯泡/雨棚/串串盘/客人群）+ 金色标题「摆摊串串火锅」；**上传竖版录屏后变必填** |
+| 实机录屏 `gameplay_demo_video` | 720×1280 MP4，H.264，≥15 秒（实际 20.2 秒） | playwright 录真实流程：开场 → 改价调押 → 开张开奖 → 下一晚；无配音无字幕，无设备 UI；webm → ffmpeg 转 H.264 |
 
 图片规格红线：截图不得出现手机 UI、水印；宣传图不得拼贴、不得放图标；图标不得白底/黑底/透明底。
 
@@ -45,9 +47,9 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 | 文字剧情模拟 `has_text_story_simulation` | `false` |
 | AI 内容 `has_ai_content` | `false` |
 | IP 授权 `has_ip_authorization` | `false` |
-| AI 接入声明 | `provide_aigc_service=false`、`package_types=["h5"]`，无证明文件 |
-| 适龄分级 `age_grade` | `12`（有押注开奖机制，不按 8 报） |
-| 隐私合规 | 待办：开发者中心网页保存声明（联系人、保存期限不进对话）→ CLI 扫描与提交 |
+| AI 接入声明 | `provide_aigc_service=false`、`package_types=["h5"]`，无证明文件；已提交并审核通过 |
+| 适龄分级 `age_grade` | `12`（有押注开奖机制，不按 8 报）；已提交并审核通过 |
+| 隐私合规 | 已按「不处理个人信息」办理：网页保存声明（代码核实：无 fetch/XHR/cookie，仅本地存档）→ 包体扫描报告 → CLI 提交独立审核 |
 | 前置备案 | 未办。官方要求上线前完成、全程约 20 个工作日；预检列为 blocker 时再倒排启动 |
 
 ## 包体与分发
@@ -55,5 +57,5 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 - 构建：`npm run build:taptap` → `dist-taptap/`
 - zip 结构：根下**只有一个游戏文件夹**（`qtgame-tycoon/`），`index.html` 在该文件夹第一层
 - 屏幕方向：竖屏（平台字段 `screen_orientation=1`）
-- 分发状态：Android / iOS 均为「提供游玩」（H5 的 0/4 都是提供游玩；当前停在「敬请期待」，上线时改）
-- 发布档期：立即上线（`release_schedule=immediate`）
+- 分发状态：Android / iOS 均置「提供游玩」（H5：android=4、ios=0）；**置为提供游玩会触发两项必填：实机录屏、1:1 宣传图**
+- 发布档期：立即上线（`release_schedule=immediate`）；2026-11-27 已提审，V-20261127 审核中，过审后立即发布
