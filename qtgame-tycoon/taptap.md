@@ -1,6 +1,14 @@
 # qtgame-tycoon · TapTap 上架资料
 
-上架、更新 TapTap 时要填写的全部资料。字段名对应开发者中心与 `taptap-cli`，值可直接复用。整理日期 2026-11-27。
+上架、更新 TapTap 时要填写的全部资料，值可直接复用。通用规则（通道、物料规格、审核雷区、CLI 要点）的单一事实源是量潮游戏研发图书馆 `data/library/taptap/index.md`，本文件只记本项目的取值，不复制通用规则。整理日期 2026-11-27。
+
+## 应用标识
+
+- 平台：TapTap 小游戏（H5、非关卡、竖屏）
+- 应用：摆摊串串火锅，App ID `1104157`
+- 开发者：量潮游戏，Dev ID `555709`（认证已通过，认证公函有效期一年、每年更新）
+- 版本号规则：`V-YYYYMMDD`（当前 `V-20261127`），不得与已上线或审核中的版本重复
+- 操作通道：官方 `taptap-cli`（`npm i -g @taptap/cli`，设备码扫码登录）；MCP 上传通道已废弃
 
 ## 商店文案
 
@@ -58,4 +66,28 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 - zip 结构：根下**只有一个游戏文件夹**（`qtgame-tycoon/`），`index.html` 在该文件夹第一层
 - 屏幕方向：竖屏（平台字段 `screen_orientation=1`）
 - 分发状态：Android / iOS 均置「提供游玩」（H5：android=4、ios=0）；**置为提供游玩会触发两项必填：实机录屏、1:1 宣传图**
-- 发布档期：立即上线（`release_schedule=immediate`）；2026-11-27 已提审，V-20261127 审核中，过审后立即发布
+- 发布档期：立即上线（`release_schedule=immediate`）；2026-11-27 已提审，V-20261127 审核中，过审后立即发布（首审官方预计 1–3 日，更新版本预计 1 日内）
+
+## 更新发版（下次更新照此执行）
+
+1. 改 `src/` → `npm run build:taptap` → `dist-taptap/`
+2. 打 zip：根下唯一 `qtgame-tycoon/` 文件夹（结构见「包体与分发」）
+3. 版本号用当天日期 `V-YYYYMMDD`（避开已上线/审核中的版本）
+4. `taptap-cli upload-h5-package <zip> --app-id 1104157 --dev-id 555709 --screen-orientation 1 --dry-run` 预检 → `--yes`
+5. 新包 ready 后 `taptap-cli app select-package` 换绑主包位
+6. 资料有变动才 `app save-changes`（read-before-write；图片值带 `url`+`info` 五项）
+7. `taptap-cli app precheck-review` 零 blocker 后 `taptap-cli app submit-review --data '{"release_schedule":{"kind":"immediate"}}'`
+8. 自测（提审包与自测包分开）：`taptap-cli test-qr-code --app-id 1104157 --dev-id 555709 --data '{"package_id":<包id>}' --output <png>`
+
+## 查询
+
+- 版本状态：`taptap-cli app list-versions --app-id 1104157 --dev-id 555709`，或开发者中心「版本记录」
+- 资质状态：`taptap-cli qualification get-assessment`、`get-mini-app-privacy-progress`
+- 视频审核：`taptap-cli asset-library get-video-detail --data '{"video_id":6162916}'`（当前录屏）
+
+## 未填的可选项
+
+- 官网 `download_site`：未填（官网见 qtgame-tycoon README）
+- 社群三件套 `chatting_*`：未填（须三项同填或同空）
+- 商店标签：物料发布前不可配（`PUBLISHED_MATERIALS_REQUIRED`），发布后到开发者中心补
+- 宣传片 `trailer`：未填（选填）

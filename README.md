@@ -1,13 +1,13 @@
 # quanttide-profile-of-game-development
 
-量潮游戏研发档案。按项目记录各游戏的上架与运营实录——做了什么、为什么这么定、还差什么。规格与代码的事实源在领域仓 quanttide-game，本仓只记档案。
+量潮游戏研发档案。按项目存放上架与更新要填写的资料表——文案、素材规格与做法、资质取值、包体与分发配置、更新发版步骤，值可直接复用。通用规则的单一事实源是量潮游戏研发图书馆（data/library/taptap），规格与代码的事实源在领域仓 quanttide-game，本仓不复制。
 
 ## 目录结构
 
 按项目一目录，项目内按事项一文件：
 
 - [qtgame-tycoon/](qtgame-tycoon/) —— 量潮模拟经营游戏（商店名「摆摊串串火锅」）
-  - [taptap.md](qtgame-tycoon/taptap.md) —— TapTap 上架实录（状态、操作、决策、待办）
+  - [taptap.md](qtgame-tycoon/taptap.md) —— TapTap 上架资料（应用标识、商店文案、素材、资质、包体与分发、更新发版、查询、未填项）
 
 ## 子模块管理
 
