@@ -8,6 +8,8 @@
 
 - [qtgame-tycoon/](qtgame-tycoon/) —— 量潮模拟经营游戏（商店名「摆摊串串火锅」）
   - [taptap.md](qtgame-tycoon/taptap.md) —— TapTap 上架资料（应用标识、商店文案、素材、资质、包体与分发、更新发版、查询、未填项）
+- [qtgame-love/](qtgame-love/) —— 量潮恋爱游戏（原型「咖啡厅重逢 · 互动小说」，商店名待定）
+  - [taptap.md](qtgame-love/taptap.md) —— TapTap 上架资料（已填原型取值与文案草稿；App ID、素材、资质提交等待定）
 
 ## 子模块管理
 
