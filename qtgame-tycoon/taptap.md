@@ -7,7 +7,7 @@
 - 平台：TapTap 小游戏（H5、非关卡、竖屏）
 - 应用：摆摊串串火锅，App ID `1104157`
 - 开发者：量潮游戏，Dev ID `555709`（认证已通过，认证公函有效期一年、每年更新）
-- 版本号规则：`V-YYYYMMDD`（当前 `V-20261127`），不得与已上线或审核中的版本重复
+- 版本号规则：`V-YYYYMMDD`（当前 `V-20261205` 审核中，已上线 `V-20261204`），不得与已上线或审核中的版本重复
 - 操作通道：官方 `taptap-cli`（`npm i -g @taptap/cli`，设备码扫码登录）；MCP 上传通道已废弃
 
 ## 商店文案
@@ -38,9 +38,9 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 |------|------|------------------------------|
 | 图标 `icon` | 1024×1024 PNG，1:1，无文字、无圆角 | 夜市渐变底（#3a2352→#6a3450→#a34b3a）+ 顶部 9 颗灯泡串 + 摊面条带（红白雨棚 + 棕色摊面）+ 串串盘主体，取自游戏场景原画 |
 | 宣传图 `banner_4` | 1920×1080 PNG，16:9，除游戏名外无任何文字 | 开奖场景（雨棚 + 串串盘 + 六色客人）居中裁 16:9，上部暗夜空排金色标题「摆摊串串火锅」（Noto Sans CJK Bold，#ffd45e） |
-| 实机截图 ×4 `screenshots` | 1080×1920 PNG，竖版同比例，≤2MB/张 | 无头 Chrome（playwright-core + 系统 Chrome，viewport 540×960、dsf 2）截真实游戏：① 开场页 ② 第 1 晚主场景（打听/军师/定价） ③ 开奖页（净赚结算） ④ 第 2 晚主场景 |
+| 实机截图 ×4 `screenshots` | 1080×1920 PNG，竖版同比例，≤2MB/张 | 无头 Chrome（playwright-core + 系统 Chrome，viewport 540×960、dsf 2）截真实游戏：① 首页 ② 打听步（带数人头结果） ③ 价牌步（¥5） ④ 开奖结算卡。2026-12-05 决策页改成三步后重录，旧四张作废 |
 | 1:1 宣传图 `square_promo_image` | 1440×1440 PNG，1:1，主体与横版一致 | 开奖场景方裁（保留灯泡/雨棚/串串盘/客人群）+ 金色标题「摆摊串串火锅」；**上传竖版录屏后变必填** |
-| 实机录屏 `gameplay_demo_video` | 720×1280 MP4，H.264，≥15 秒（实际 20.2 秒） | playwright 录真实流程：开场 → 改价调押 → 开张开奖 → 下一晚；无配音无字幕，无设备 UI；webm → ffmpeg 转 H.264 |
+| 实机录屏 `gameplay_demo_video` | 720×1280 MP4，H.264，≥15 秒（实际 20.3 秒） | playwright 录真实流程：首页 → 开局 → 买数人头 → 改价 ¥5 → 加 20 签 → 开张开奖；无配音无字幕，无设备 UI；webm → ffmpeg 等比放大转 H.264，游戏画面占比 100% |
 
 图片规格红线：截图不得出现手机 UI、水印；宣传图不得拼贴、不得放图标；图标不得白底/黑底/透明底。
 
@@ -60,6 +60,15 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 | 隐私合规 | 已按「不处理个人信息」办理：网页保存声明（代码核实：无 fetch/XHR/cookie，仅本地存档）→ 包体扫描报告 → CLI 提交独立审核 |
 | 前置备案 | 未办。官方要求上线前完成、全程约 20 个工作日；预检列为 blocker 时再倒排启动 |
 
+## 广告变现
+
+- 广告资格：`status=active`（2026-12-05 查证），个人开发者可接，0 分成、开发者拿 100%
+- 广告位：竖屏取 `1065042`（`selected_space_id`，与本应用 `screen_orientation=1` 匹配）；横屏 `1065044` 不用
+- 查法：`taptap-cli mini-app-ad get-config --dev-id 555709 --app-id 1104157`，返回 `ad_spaces[].space_id` 与 `selected_space_id`
+- 接入形态：游戏里只有一处激励位（原演示位），接 `tap.createRewardedVideoAd`，只认 `onClose` 的 `isEnded`
+- 广告位编号在包的 feature flag 里，构建时传：`TAPTAP_REWARDED_AD_UNIT_ID=1065042 npm run build:taptap`；不传则注入空值，包自动退回 3 秒演示位，照样可提审
+- 当前状态：`V-20261205` 是第一个带广告位的包，审核中；线上 `V-20261204` 仍走演示位
+
 ## 包体与分发
 
 - 构建：`npm run build:taptap` → `dist-taptap/`
@@ -74,16 +83,16 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 2. 打 zip：根下唯一 `qtgame-tycoon/` 文件夹（结构见「包体与分发」）
 3. 版本号用当天日期 `V-YYYYMMDD`（避开已上线/审核中的版本）
 4. `taptap-cli upload-h5-package <zip> --app-id 1104157 --dev-id 555709 --screen-orientation 1 --dry-run` 预检 → `--yes`
-5. 新包 ready 后 `taptap-cli app select-package` 换绑主包位
-6. 资料有变动才 `app save-changes`（read-before-write；图片值带 `url`+`info` 五项）
-7. `taptap-cli app precheck-review` 零 blocker 后 `taptap-cli app submit-review --data '{"release_schedule":{"kind":"immediate"}}'`
+5. 没有未发布草稿时先 `taptap-cli app create-draft`，再 `app list-packages` 读当前绑定，最后 `app select-package` 换绑主包位（缺草稿直接 422）
+6. 资料或素材有变动才 `app save-changes`（read-before-write；图片值带 `url`+`info` 五项，info 直接用 `taptap-cli upload <png> --format json` 返回的）
+7. `app prepare-review-snapshot` → `app precheck-review`（同 `release_schedule`）→ `app submit-review`；三步都带固定 `--idempotency-key`，不带时接口回 `reviewing` 但版本日志不落 `review_submitted`
 8. 自测（提审包与自测包分开）：`taptap-cli test-qr-code --app-id 1104157 --dev-id 555709 --data '{"package_id":<包id>}' --output <png>`
 
 ## 查询
 
 - 版本状态：`taptap-cli app list-versions --app-id 1104157 --dev-id 555709`，或开发者中心「版本记录」
 - 资质状态：`taptap-cli qualification get-assessment`、`get-mini-app-privacy-progress`
-- 视频审核：`taptap-cli asset-library get-video-detail --data '{"video_id":6162916}'`（当前录屏）
+- 视频审核：`taptap-cli asset-library get-video-detail --data '{"video_id":6202033}'`（当前录屏；状态 `regulating` 是平台规整中，不是失败）
 
 ## 未填的可选项
 

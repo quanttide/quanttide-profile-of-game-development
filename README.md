@@ -12,6 +12,11 @@
 - [qtgame-love/](qtgame-love/) —— 量潮恋爱游戏（原型「咖啡厅重逢 · 互动小说」，商店名待定）
   - [taptap.md](qtgame-love/taptap.md) —— TapTap 上架资料（已填原型取值与文案草稿；App ID、素材、资质提交等待定）
 
+## 文档分工
+
+- [AGENTS.md](AGENTS.md) —— 仓库定位、边界与踩过的坑
+- [CONTRIBUTING.md](CONTRIBUTING.md) —— 写什么、不写什么、发版后回写什么
+
 ## 子模块管理
 
 本仓是档案子仓库，挂载于两处，只在挂载处更新指针：

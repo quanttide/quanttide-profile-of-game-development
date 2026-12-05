@@ -23,6 +23,16 @@
 
 实机视频里游戏真实画面面积占比不得低于 80%（2026-12-04 审核意见）。Playwright 录制时 `recordVideo.size` 必须与视口一致——不一致它补边而不是缩放：视口 540×960 配成片 720×1280，游戏只占 56.2%，被要求优化。改法是成片等比放大到 720×1280，录完逐帧量占比，应为 100%。
 
+## 换包体的先后
+
+`app select-package` 在应用没有未发布草稿时直接 422（「当前应用还没有草稿版本，请先调用 create-draft」）。顺序是：`upload-h5-package` → `app create-draft` → `app list-packages` 读当前绑定 → `select-package` → 素材写入 → 提审。上传成功只说明包体 ready，不等于能绑主包位。
+
+## 广告位与开关
+
+广告位编号是本项目的取值，记在项目文件里；广告位的访问凭据不是，凭据既不进档案也不进代码仓库。
+
+编号从 CLI 查，不抄后台：`taptap-cli mini-app-ad get-config` 返回 `status`、各方向的 `space_id` 与 `selected_space_id`，竖屏游戏取竖屏那个。游戏侧只留一个构建期开关（`TAPTAP_REWARDED_AD_UNIT_ID`），没传就注入空值、自动退回演示位——包体不会因为缺编号而提审失败。
+
 ## 提交与推送
 
 - 子仓独立提交推送；挂载点两处（容器仓 `domains/game`、领域仓 `data/profile`），指针更新在挂载处完成
