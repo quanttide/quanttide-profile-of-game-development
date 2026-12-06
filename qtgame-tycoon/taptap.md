@@ -7,7 +7,7 @@
 - 平台：TapTap 小游戏（H5、非关卡、竖屏）
 - 应用：摆摊串串火锅，App ID `1104157`
 - 开发者：量潮游戏，Dev ID `555709`（认证已通过，认证公函有效期一年、每年更新）
-- 版本号规则：`V-YYYYMMDD`（当前 `V-20261206` 审核中，已上线 `V-20261205`），不得与已上线或审核中的版本重复
+- 版本号规则：`V-YYYYMMDD` 由平台按上传日期生成，CLI 不传（当前已上线 `V-20261206`），不得与已上线或审核中的版本重复
 - 操作通道：官方 `taptap-cli`（`npm i -g @taptap/cli`，设备码扫码登录）；MCP 上传通道已废弃
 
 ## 商店文案
@@ -56,7 +56,7 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 - 查法：`taptap-cli mini-app-ad get-config --dev-id 555709 --app-id 1104157`，返回 `ad_spaces[].space_id` 与 `selected_space_id`
 - 接入形态：游戏里只有一处激励位（原演示位），接 `tap.createRewardedVideoAd`，只认 `onClose` 的 `isEnded`
 - 广告位编号在包的 feature flag 里，构建时传：`TAPTAP_REWARDED_AD_UNIT_ID=1065042 npm run build:taptap`；不传则注入空值，包自动退回 3 秒演示位，照样可提审
-- 当前状态：`V-20261206` 审核中（激励独占腿与次数、一次 +2 趟、按钮副标当场算账、进打听步预加载）；线上 `V-20261205` 是第一个带广告位的包
+- 当前状态：`V-20261206` 已上线（激励独占腿与次数、一次 +2 趟、按钮副标当场算账、进打听步预加载）；`V-20261205` 是第一个带广告位的包
 
 ## 包体与分发
 
@@ -64,18 +64,28 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 - zip 结构：根下**只有一个游戏文件夹**（`qtgame-tycoon/`），`index.html` 在该文件夹第一层
 - 屏幕方向：竖屏（平台字段 `screen_orientation=1`）
 - 分发状态：Android / iOS 均置「提供游玩」（H5：android=4、ios=0）；**置为提供游玩会触发两项必填：实机录屏、1:1 宣传图**
-- 发布档期：立即上线（`release_schedule=immediate`）；2026-11-27 已提审，V-20261127 审核中，过审后立即发布（首审官方预计 1–3 日，更新版本预计 1 日内）
+- 发布档期：立即上线（`release_schedule=immediate`）；更新时间见「版本号规则」一行
 
 ## 更新发版（下次更新照此执行）
 
-1. 改 `src/` → 包体定稿 → 重录素材（截图与录屏随玩法、界面变，必须先定稿再录，否则录完又改要重来）→ `npm run build:taptap` → `dist-taptap/`
-2. 打 zip：根下唯一 `qtgame-tycoon/` 文件夹（结构见「包体与分发」）
-3. 版本号用当天日期 `V-YYYYMMDD`（避开已上线/审核中的版本）
-4. `taptap-cli upload-h5-package <zip> --app-id 1104157 --dev-id 555709 --screen-orientation 1 --dry-run` 预检 → `--yes`
-5. 没有未发布草稿时先 `taptap-cli app create-draft`，再 `app list-packages` 读当前绑定，最后 `app select-package` 换绑主包位（缺草稿直接 422）
-6. 资料或素材有变动才 `app save-changes`（read-before-write；图片值带 `url`+`info` 五项，info 直接用 `taptap-cli upload <png> --format json` 返回的）
-7. `app prepare-review-snapshot` → `app precheck-review`（同 `release_schedule`）→ `app submit-review`；三步都带固定 `--idempotency-key`，不带时接口回 `reviewing` 但版本日志不落 `review_submitted`
-8. 自测（提审包与自测包分开）：`taptap-cli test-qr-code --app-id 1104157 --dev-id 555709 --data '{"package_id":<包id>}' --output <png>`
+1. 先定本批次 tag（如 `v0.1.3`）：后面的幂等键、artifact 名、官网构建都从它来，不能等发完再想
+2. 改 `src/` → 包体定稿 → 重录素材（截图与录屏随玩法、界面变，必须先定稿再录，否则录完又改要重来）→ `npm run build:taptap` → `dist-taptap/`
+3. `npm run check:zero-ad`：不点激励不转发跑完段一，验「不逼人看」这条硬约束仍成立
+4. 打 zip：根下唯一 `qtgame-tycoon/` 文件夹（结构见「包体与分发」）
+5. 版本号由平台按上传日期生成 `V-YYYYMMDD`，不手填；同一天第二版会撞上「不得与已上线或审核中版本重复」这条已知规则，平台怎么处置未验
+6. 一天只走一条发版链：第二条等第一条 `online` 再起。草稿位只有一个（`create-draft` 的前提是「没有未发布草稿」），审核中的版本会把第二条挡在外面
+7. `taptap-cli upload-h5-package <zip> --app-id 1104157 --dev-id 555709 --screen-orientation 1 --dry-run` 预检 → `--yes`
+8. 没有未发布草稿时先 `taptap-cli app create-draft`，再 `app list-packages` 读当前绑定，最后 `app select-package` 换绑主包位（缺草稿直接 422）
+9. 资料或素材有变动才 `app save-changes`（read-before-write；图片值带 `url`+`info` 五项，info 直接用 `taptap-cli upload <png> --format json` 返回的）
+10. `app prepare-review-snapshot` → `app precheck-review`（同 `release_schedule`）→ `app submit-review`；三步都带 `--idempotency-key`，不带时接口回 `reviewing` 但版本日志不落 `review_submitted`
+11. 自测（提审包与自测包分开）：`taptap-cli test-qr-code --app-id 1104157 --dev-id 555709 --data '{"package_id":<包id>}' --output <png>`
+12. 推 tag 触发 CI：官网发布 + TapTap 包与素材 artifact
+
+## 幂等键
+
+每次写操作都要带，**键从 tag 派生，不带日期**：`h5-<tag>-1`、`draft-<tag>-1`、`review-<tag>-1`、`assets-<tag>-1`。
+
+理由是日期粒度的键会让同一天第二版被当成第一版的重试：CLI 直接把上一版的 `h5PackageId` / `version_id` 返回来，`ok: true`，实际什么都没上传。tag 一版一个，键天然不重。
 
 ## 查询
 
