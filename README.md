@@ -9,6 +9,8 @@
 - [index.md](index.md) —— 游戏领域档案：定位（娱乐与学习结合、严肃游戏）、主题（战棋、模拟经营）
 - [qtgame-tycoon/](qtgame-tycoon/) —— 量潮模拟经营游戏（商店名「摆摊串串火锅」）
   - [taptap.md](qtgame-tycoon/taptap.md) —— TapTap 上架资料（应用标识、商店文案、素材、资质、包体与分发、更新发版、查询、未填项）
+- [qtgame-onet/](qtgame-onet/) —— 量潮连连看（商店名同游戏名）
+  - [taptap.md](qtgame-onet/taptap.md) —— TapTap 上架资料（App ID 1140579、商店文案、素材要点、资质取值与审核单、包体与分发、更新发版）
 - [qtgame-love/](qtgame-love/) —— 量潮恋爱游戏（原型「咖啡厅重逢 · 互动小说」，商店名待定）
   - [taptap.md](qtgame-love/taptap.md) —— TapTap 上架资料（已填原型取值与文案草稿；App ID、素材、资质提交等待定）
 
