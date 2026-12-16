@@ -9,7 +9,7 @@
 - 开发者：量潮游戏，Dev ID `555709`（认证已通过，认证公函有效期一年、每年更新）
 - 版本号规则：`V-YYYYMMDD` 由平台按上传日期生成，CLI 不传；不得与已上线或审核中的版本重复（当前首版 `V-20261215` 审核中）
 - 操作通道：官方 `taptap-cli`（`npm i -g @taptap/cli`，设备码扫码登录）；MCP 上传通道已废弃
-- 官网 `download_site`：`https://spider.game.quanttide.com/`（打 `v*` tag 走 OSS + CDN 发布）
+- 官网 `download_site`：站点已下线（spider.game.quanttide.com 停用），字段已清空；要填再走 OSS + CDN 发布
 
 ## 商店文案
 
