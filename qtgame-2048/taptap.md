@@ -5,9 +5,9 @@
 ## 应用标识
 
 - 平台：TapTap 小游戏（H5、非关卡、竖屏）
-- 应用：量潮 2048（游戏内名「2048」；商店名取自仓内既有叫法，改名须用户定）
+- 应用：量潮 2048，App ID `1169533`（游戏内名「2048」；商店名取自仓内既有叫法，改名须用户定）
 - 开发者：量潮游戏，Dev ID `555709`（认证已通过，认证公函有效期一年、每年更新）
-- 版本号规则：`V-YYYYMMDD` 由平台按上传日期生成，CLI 不传；不得与已上线或审核中的版本重复
+- 版本号规则：`V-YYYYMMDD` 由平台按上传日期生成，CLI 不传；不得与已上线或审核中的版本重复（当前首版 `V-20261216` 未发布）
 - 操作通道：官方 `taptap-cli`（`npm i -g @taptap/cli`，设备码扫码登录）；MCP 上传通道已废弃
 - 官网 `download_site`：站点已下线（2048.game.quanttide.com 停用），先不填；要填再走 OSS + CDN 发布
 
@@ -47,29 +47,31 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 
 ## 资质（字段与值）
 
-| 项 | 值 | 状态 |
+| 项 | 值 | 状态（2026-12-16） |
 |----|-----|-----|
-| 包体类型 `package_types` | `["h5"]` | 创建时选，读回 `declared_package_types=["h5"]` |
-| 发布意图 `release_intent` | `launch`（正式上线） | 待存 |
-| 需联网 `is_internet_required` | `true`（H5 包由平台托管、每次加载走网络；对局本身零外发请求） | 待存 |
-| 内购 `has_in_app_purchase` | `false`（无内购 → 免版号，`game-license` 为 optional） | 待存 |
-| 文字剧情模拟 `has_text_story_simulation` | `false` | 待存 |
-| AI 内容 `has_ai_content` | `false` | 待存 |
-| IP 授权 `has_ip_authorization` | `false`（原创数字合成玩法，无 IP 引用） | 待存 |
-| AI 接入声明 | `provide_aigc_service=false`、`package_types=["h5"]`，无证明文件 | 待办 |
-| 适龄分级 `age_grade` | `8`（无计时、无内购、无社交、无对抗，按 8 报） | 待办 |
-| 隐私合规 | 「不处理个人信息」声明：代码里只有 `localStorage` 存最高分，无 fetch/XHR/cookie/外部请求；`save-mini-app-no-processing-draft` → `prepare-mini-app-privacy` → `submit-mini-app-privacy` | 待办 |
-| 防沉迷 | `anti_addiction_read=true`、`anti_addiction_status=2`、`anti_addiction_zxb=false`；H5 在容器内启动，实名与时长由平台负责 | 待办 |
-| 广告 | 未接。游戏无广告位；要接再走 `mini-app-ad get-config --dev-id 555709 --app-id <id>` 取竖屏 `space_id` | — |
+| 包体类型 `package_types` | `["h5"]` | 创建时已选，读回 `declared_package_types=["h5"]` |
+| 发布意图 `release_intent` | `launch`（正式上线） | 已存 |
+| 需联网 `is_internet_required` | `true`（H5 包由平台托管、每次加载走网络；对局本身零外发请求） | 已存 |
+| 内购 `has_in_app_purchase` | `false`（无内购 → 免版号，`game-license` 为 optional） | 已存 |
+| 文字剧情模拟 `has_text_story_simulation` | `false` | 已存 |
+| AI 内容 `has_ai_content` | `false` | 已存 |
+| IP 授权 `has_ip_authorization` | `false`（原创数字合成玩法，无 IP 引用） | 已存 |
+| AI 接入声明 | `provide_aigc_service=false`、`package_types=["h5"]`，无证明文件 | **reviewing**（审核单 `524426`） |
+| 适龄分级 `age_grade` | `8`（无计时、无内购、无社交、无对抗，按 8 报） | **reviewing**（审核单 `524426`） |
+| 隐私合规 | 「不处理个人信息」声明：代码里只有 `localStorage` 存最高分，无 fetch/XHR/cookie/外部请求；`save-mini-app-no-processing-draft` → `prepare-mini-app-privacy`（`version_id=847618`，扫描 `has_limitations=false`）→ `submit-mini-app-privacy` | **reviewing**（审核单 `35468`） |
+| 防沉迷 | `anti_addiction_read=true`、`anti_addiction_status=2`、`anti_addiction_zxb=false`；H5 在容器内启动，实名与时长由平台负责 | 已存（optional，未单独提审） |
+| 广告 | 未接。游戏无广告位；要接再走 `mini-app-ad get-config --dev-id 555709 --app-id 1169533` 取竖屏 `space_id` | — |
 | 前置备案 | 未办。官方要求上线前完成、全程约 20 个工作日；`get-assessment` 当前把 ICP 列为 optional（小游戏域），预检列为 blocker 时再倒排启动 | — |
 
 ## 包体与分发
 
 - 构建：`npm run pack:taptap`（或 `node scripts/pack-taptap.mjs <版本名>`）→ `dist-taptap/qtgame-2048/index.html` + `qtgame-2048-taptap-<版本名>.zip`；包是 `src/index.html` 的原样搬运，无注入、无构建
 - zip 结构：根下**只有一个游戏文件夹**（`qtgame-2048/`），`index.html` 在该文件夹第一层
+- 首版包：`h5VersionId 847618`、`package_id 847618`，主包位已绑（`select-package` 后 `version_id 1502772`）
 - 屏幕方向：竖屏（平台字段 `screen_orientation=1`）
 - 分发状态：Android `4` / iOS `0`（标签均为「正式上线」，即提供游玩）；置为提供游玩触发的实机录屏与 1:1 宣传图两项必填已备
 - 发布档期：`release_schedule=immediate`
+- 提审：`prepare-review-snapshot` → `precheck-review`（零 blocker、`preaudit passed`）→ `submit-review` **被平台拒绝**：发布额度不足（滚动 168 小时最多首次发布 3 款、滚动 24 小时最多首次发布 1 款）。版本 `V-20261216` 停在「未发布」，等额度窗口释放后重提
 
 ## 更新发版（下次更新照此执行）
 
@@ -88,12 +90,14 @@ iOS 覆盖字段（名称/简介/图标/截图）全部留空，跟随安卓。
 
 每次写操作都要带，键从本批次版本名派生，**不带日期**：`h5-<版本>-1`、`draft-<版本>-1`、`review-<版本>-1`、`assets-<版本>-1`。日期键会让同一天第二版被当成第一版的重试（CLI 原样返回上一版 id，`ok: true` 却什么都没上传）。
 
+首版实际用的键：`2048-create-1`、`h5-V-20261216-1`、`2048-bind-main-1`、`2048-icon-1`、`2048-banner-4-1`、`2048-square-promo-1`、`2048-screenshot-1..4-1`、`2048-video-1`、`2048-store-1`、`2048-assets-2`、`2048-platform-1`、`2048-qfacts-1`、`2048-qai-1`、`2048-qaisub-1`、`2048-age-1`、`2048-agesub-1`、`2048-qpriv-1`、`2048-qprivprep-1`、`2048-qprivsub-1`、`2048-qad-1`、`2048-submit-1`。
+
 ## 查询
 
-- 版本状态：`taptap-cli app list-versions --app-id <id> --dev-id 555709 --page-all`（或开发者中心「版本记录」）
-- 资料体检：`taptap-cli app analyze-status --app-id <id> --dev-id 555709`
+- 版本状态：`taptap-cli app list-versions --app-id 1169533 --dev-id 555709 --page-all`（或开发者中心「版本记录」）
+- 资料体检：`taptap-cli app analyze-status --app-id 1169533 --dev-id 555709`
 - 资质状态：`taptap-cli qualification get-assessment`、`get-mini-app-privacy-progress`
-- 自测二维码：`taptap-cli test-qr-code --app-id <id> --dev-id 555709 --data '{"package_id":<h5VersionId>}' --output <png>`（提审包与自测包分开）
+- 自测二维码：`taptap-cli test-qr-code --app-id 1169533 --dev-id 555709 --data '{"package_id":847618}' --output <png>`（提审包与自测包分开）
 - 图片素材重复上传会撞限流：`upload` 每 App 每分钟 10 次、每秒 1 次，批量传逐张隔 8 秒
 
 ## 未填的可选项
