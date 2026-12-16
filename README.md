@@ -15,6 +15,8 @@
   - [taptap.md](qtgame-love/taptap.md) —— TapTap 上架资料（已填原型取值与文案草稿；App ID、素材、资质提交等待定）
 - [qtgame-spider/](qtgame-spider/) —— 量潮蜘蛛纸牌（商店名「量潮蜘蛛纸牌」）
   - [taptap.md](qtgame-spider/taptap.md) —— TapTap 上架资料（App ID 1167518、首版 V-20261215 审核中，文案与素材取值、资质与审核单、包体与分发、更新发版）
+- [qtgame-2048/](qtgame-2048/) —— 量潮 2048（商店名「量潮 2048」）
+  - [taptap.md](qtgame-2048/taptap.md) —— TapTap 上架资料（文案草稿、素材要点、资质取值、包体与分发、更新发版；应用未创建）
 
 ## 文档分工
 
